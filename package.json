@@ -13,9 +13,17 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0"
   },
@@ -26,6 +34,7 @@
     "eslint": "^10.17.0",
     "jiti": "^2.7.0",
     "prettier": "^3.10.3",
+    "prisma": "^7.10.1",
     "tsx": "^4.23.16",
     "typescript": "~6.0",
     "typescript-eslint": "^8.76.0"
