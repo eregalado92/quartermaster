@@ -3,6 +3,8 @@ import helmet from "helmet";
 import { prisma } from "./db.js";
 import { errorHandler } from "./errors.js";
 import { authRouter } from "./routes/auth.js";
+import { catalogRouter } from "./routes/catalog.js";
+import { ordersRouter } from "./routes/orders.js";
 
 export function createApp() {
   const app = express();
@@ -29,6 +31,8 @@ export function createApp() {
   });
 
   app.use("/auth", authRouter);
+  app.use(catalogRouter);
+  app.use("/orders", ordersRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Not found" });
