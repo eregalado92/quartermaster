@@ -7,7 +7,7 @@ import { requireAuth, requireRole } from "../middleware/auth.js";
 
 export const catalogRouter = Router();
 
-const listQuery = z.object({
+export const listQuery = z.object({
   category: z.string().max(60).optional(),
   q: z.string().trim().max(60).optional(),
   inStock: z.enum(["true", "false"]).optional(),
@@ -16,7 +16,7 @@ const listQuery = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(12),
 });
 
-const productBody = z.object({
+export const productBody = z.object({
   sku: z
     .string()
     .trim()

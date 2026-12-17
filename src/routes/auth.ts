@@ -8,7 +8,7 @@ import { currentUser, requireAuth } from "../middleware/auth.js";
 
 export const authRouter = Router();
 
-const registerBody = z.object({
+export const registerBody = z.object({
   email: z
     .email()
     .max(254)
@@ -17,7 +17,7 @@ const registerBody = z.object({
   password: z.string().min(12).max(128),
 });
 
-const loginBody = z.object({
+export const loginBody = z.object({
   email: z.email().transform((e) => e.toLowerCase()),
   password: z.string().min(1).max(128),
 });

@@ -8,7 +8,7 @@ import { requireAuth, requireRole } from "../middleware/auth.js";
 export const adminRouter = Router();
 adminRouter.use(requireAuth, requireRole("ADMIN"));
 
-const statuses = [
+export const statuses = [
   "PLACED",
   "PACKED",
   "SHIPPED",

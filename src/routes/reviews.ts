@@ -6,7 +6,7 @@ import { currentUser, requireAuth } from "../middleware/auth.js";
 
 export const reviewsRouter = Router();
 
-const reviewBody = z.object({
+export const reviewBody = z.object({
   rating: z.number().int().min(1).max(5),
   comment: z.string().trim().min(3).max(1000),
 });

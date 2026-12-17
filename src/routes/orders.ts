@@ -7,7 +7,7 @@ import { currentUser, requireAuth } from "../middleware/auth.js";
 export const ordersRouter = Router();
 ordersRouter.use(requireAuth);
 
-const orderBody = z.object({
+export const orderBody = z.object({
   items: z
     .array(
       z.object({
