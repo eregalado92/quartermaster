@@ -1,6 +1,8 @@
 import express from "express";
 import helmet from "helmet";
 import { prisma } from "./db.js";
+import { errorHandler } from "./errors.js";
+import { authRouter } from "./routes/auth.js";
 
 export function createApp() {
   const app = express();
@@ -26,9 +28,13 @@ export function createApp() {
     });
   });
 
+  app.use("/auth", authRouter);
+
   app.use((_req, res) => {
     res.status(404).json({ error: "Not found" });
   });
+
+  app.use(errorHandler);
 
   return app;
 }
